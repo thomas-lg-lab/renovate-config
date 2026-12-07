@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Shared Renovate preset of thomas-lg (github>thomas-lg-lab/renovate-config), on config:best-practices (actions and images pinned by digest, config migration, pinned devDependencies, abandoned-package detection, weekly lock file maintenance, 3 days of release age on npm). Semantic commits with the preset defaults: fix(deps) for production dependencies, chore(deps) for the rest. Repositories extend it and add their managers, groups, ignores and auto-merge policy.",
+  "description": "Shared Renovate preset of thomas-lg (github>thomas-lg-lab/renovate-config), on config:best-practices (actions and images pinned by digest, config migration, pinned devDependencies, abandoned-package detection, weekly lock file maintenance, 3 days of release age on npm, here also on the other registries that give a release date, Docker Hub's images included). Semantic commits with the preset defaults: fix(deps) for production dependencies, chore(deps) for the rest. Repositories extend it and add their managers, groups, ignores and auto-merge policy.",
   "extends": [
     "config:best-practices"
   ],
@@ -111,7 +111,15 @@
       "minimumReleaseAge": "3 days"
     },
     {
-      "description": "The organisation's shared workflows (uses: thomas-lg-lab/.github/.github/workflows/<file>@<sha> # vX.Y.Z): proposed as soon as a release of thomas-lg-lab/.github is published (no release-age delay, the organisation publishes them), all callers of a repository in one PR. Kept last so it wins over the rule above.",
+      "description": "Images: the same three days, where the registry gives a release date. Only Docker Hub does (a tag's last push, which its digest updates get too); MCR, GHCR and the others give none and pass with no delay (timestamp-optional), as before this rule, instead of never being proposed (the default, timestamp-required, treats an update without a date as never stable). So does a Docker Hub update when Docker Hub gives no date (its tags API failing or changed). A repository that auto-merges an image should keep it to review when its registry gives no date, or set timestamp-required in its own rule. To watch: a tag pushed again within three days (official images are rebuilt with their base) moves its date forward, so its digest updates can stay pending for a while; the Dependency Dashboard lists them.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "minimumReleaseAge": "3 days",
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "description": "The organisation's shared workflows (uses: thomas-lg-lab/.github/.github/workflows/<file>@<sha> # vX.Y.Z): proposed as soon as a release of thomas-lg-lab/.github is published (no release-age delay, the organisation publishes them), all callers of a repository in one PR. Kept last so it wins over the release-age rule of github-tags above.",
       "matchManagers": [
         "github-actions"
       ],
