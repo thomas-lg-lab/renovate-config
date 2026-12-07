@@ -111,7 +111,7 @@
       "minimumReleaseAge": "3 days"
     },
     {
-      "description": "Images: the same three days, where the registry gives a release date. Only Docker Hub does (a tag's last push, which its digest updates get too); MCR, GHCR and the others give none and pass with no delay (timestamp-optional), as before this rule, instead of never being proposed (the default, timestamp-required, treats an update without a date as never stable). A repository that auto-merges images keeps those of the other registries to review by hand.",
+      "description": "Images: the same three days, where the registry gives a release date. Only Docker Hub does (a tag's last push, which its digest updates get too); MCR, GHCR and the others give none and pass with no delay (timestamp-optional), as before this rule, instead of never being proposed (the default, timestamp-required, treats an update without a date as never stable). A repository that auto-merges images should keep those of the other registries to review by hand.",
       "matchDatasources": [
         "docker"
       ],
