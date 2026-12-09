@@ -94,7 +94,7 @@ jobs:
         with:
           # Without it the action runs the floating ghcr.io/renovatebot/renovate:44. Renovate's github-actions manager
           # reads this input and bumps tag and digest together.
-          renovate-image: ghcr.io/renovatebot/renovate:45.15.1@sha256:0d37a781904ab1b7823111381afae912a12b669ea88ef7f63cd52fceb032158e
+          renovate-image: ghcr.io/renovatebot/renovate:45.24.6@sha256:a81589bc9db7edbe4b0857faa9bdb0ea8382b77ff54f8fe21a833ebe7fc37d20
           token: ${{ steps.app-token.outputs.token }}
 
       # Second pass, on request: the run above opened or updated pull requests whose checks have only just started.
@@ -134,5 +134,5 @@ jobs:
         if: ${{ steps.wait.outputs.again == 'true' }}
         uses: renovatebot/github-action@6ade2f452bcca36cb9f578a9ca21cb1f16894fa5 # v48.0.1
         with:
-          renovate-image: ghcr.io/renovatebot/renovate:45.15.1@sha256:0d37a781904ab1b7823111381afae912a12b669ea88ef7f63cd52fceb032158e
+          renovate-image: ghcr.io/renovatebot/renovate:45.24.6@sha256:a81589bc9db7edbe4b0857faa9bdb0ea8382b77ff54f8fe21a833ebe7fc37d20
           token: ${{ steps.app-token.outputs.token }}
