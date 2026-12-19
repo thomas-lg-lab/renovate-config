@@ -90,11 +90,11 @@ jobs:
           permission-vulnerability-alerts: read
 
       - name: Run Renovate
-        uses: renovatebot/github-action@6ade2f452bcca36cb9f578a9ca21cb1f16894fa5 # v48.0.1
+        uses: renovatebot/github-action@cd01a7e29b5091242878d716318b19d554f7ee30 # v48.0.3
         with:
           # Without it the action runs the floating ghcr.io/renovatebot/renovate:44. Renovate's github-actions manager
           # reads this input and bumps tag and digest together.
-          renovate-image: ghcr.io/renovatebot/renovate:45.24.6@sha256:a81589bc9db7edbe4b0857faa9bdb0ea8382b77ff54f8fe21a833ebe7fc37d20
+          renovate-image: ghcr.io/renovatebot/renovate:45.43.4@sha256:59e1d4f08c0251abda959ba70ccd9142e2d88fbc72b7c7d0ee065ec8373322c7
           token: ${{ steps.app-token.outputs.token }}
 
       # Second pass, on request: the run above opened or updated pull requests whose checks have only just started.
@@ -132,7 +132,7 @@ jobs:
 
       - name: Run Renovate again
         if: ${{ steps.wait.outputs.again == 'true' }}
-        uses: renovatebot/github-action@6ade2f452bcca36cb9f578a9ca21cb1f16894fa5 # v48.0.1
+        uses: renovatebot/github-action@cd01a7e29b5091242878d716318b19d554f7ee30 # v48.0.3
         with:
-          renovate-image: ghcr.io/renovatebot/renovate:45.24.6@sha256:a81589bc9db7edbe4b0857faa9bdb0ea8382b77ff54f8fe21a833ebe7fc37d20
+          renovate-image: ghcr.io/renovatebot/renovate:45.43.4@sha256:59e1d4f08c0251abda959ba70ccd9142e2d88fbc72b7c7d0ee065ec8373322c7
           token: ${{ steps.app-token.outputs.token }}
