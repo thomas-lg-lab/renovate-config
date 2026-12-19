@@ -69,6 +69,14 @@ jobs:
       RENOVATE_PLATFORM_COMMIT: enabled
       RENOVATE_DRY_RUN: ${{ inputs.dryRun && 'full' || '' }}
       LOG_LEVEL: ${{ inputs.logLevel || 'info' }}
+      # aquasecurity's IP allow list refuses a GitHub App token from a hosted runner ("your IP address is not
+      # permitted"), so its actions never resolve with the App token. Their tag and release lookups, and only theirs,
+      # use PUBLIC_READ_TOKEN instead: a fine-grained token with public read-only access, which that list lets through.
+      RENOVATE_HOST_RULES: >-
+        [{"matchHost": "https://api.github.com/repos/aquasecurity/", "hostType": "github-tags",
+        "token": "${{ secrets.PUBLIC_READ_TOKEN }}"},
+        {"matchHost": "https://api.github.com/repos/aquasecurity/", "hostType": "github-releases",
+        "token": "${{ secrets.PUBLIC_READ_TOKEN }}"}]
 
     steps:
       - name: Mint an App installation token
